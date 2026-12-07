@@ -52,205 +52,222 @@
     font-size: 11.5px; font-weight: 800;
   }
 
-  .markets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
-  .m-box { border: 2px solid var(--ink); }
-  .m-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .m-table thead th {
-    background: var(--ink); color: var(--paper);
-    font-size: 11.5px; font-weight: 900; padding: 3px 5px; text-align: left;
+  .tiles {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    margin-bottom: 8px;
   }
-  .m-table thead th.th-num { text-align: right; }
-  .m-table tbody td {
-    padding: 3.5px 5px; font-size: 13px; font-weight: 700;
-    border-top: 1px solid var(--ink); white-space: nowrap;
+  .tile {
+    border: 2px solid var(--ink); padding: 4px 6px;
+    display: flex; flex-direction: column; gap: 1px;
   }
-  .m-name { width: 28%; }
-  .m-px { width: 22%; text-align: right; color: var(--blue); font-weight: 800; font-variant-numeric: tabular-nums; }
-  .m-day { width: 23%; text-align: right; font-variant-numeric: tabular-nums; }
-  .m-ext { width: 27%; text-align: right; font-variant-numeric: tabular-nums; }
-  .m-sym { font-size: 11px; font-weight: 900; color: var(--blue); }
+  .t-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .t-name { font-size: 12px; font-weight: 900; }
+  .t-px { font-size: 12px; font-weight: 900; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .t-mid { font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .t-ext { font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
-  .news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
-  .news-col { display: flex; flex-direction: column; min-height: 0; }
-  .news-col-right { border-left: 2px solid var(--ink); padding-left: 14px; }
-  .sec-head {
-    display: flex; align-items: center; justify-content: space-between;
+  .hn-sec-head {
+    display: flex; justify-content: space-between; align-items: center;
     border-bottom: 2px solid var(--ink); padding-bottom: 3px; margin-bottom: 4px;
   }
-  .sec-title { font-size: 13.5px; font-weight: 900; }
-  .sec-dot-red { color: var(--red); }
-  .sec-dot-blue { color: var(--blue); }
-  .news-list { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-  .news-item {
-    flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-    overflow: hidden; padding: 5px 0; border-bottom: 1px solid var(--ink);
-    font-size: 14.5px; font-weight: 700; line-height: 1.32;
+  .hn-sec-title { font-size: 14px; font-weight: 900; }
+  .hn-badge { background: var(--red); color: var(--paper); padding: 0 5px; margin-right: 6px; }
+  .hn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+  .hn-col { display: flex; flex-direction: column; }
+  .hn-col-right { border-left: 2px solid var(--ink); padding-left: 14px; }
+  .hn-card {
+    flex: 1; display: flex; align-items: center; gap: 9px;
+    padding: 4px 0; border-bottom: 1px solid var(--ink);
   }
-  .news-item:last-child { border-bottom: none; }
-  .n-tag {
-    display: inline-block; font-size: 11px; font-weight: 900;
-    padding: 1px 5px; margin-right: 4px; vertical-align: 1px; color: var(--paper); line-height: 1.15;
+  .hn-card:last-child { border-bottom: none; }
+  .hn-rank { font-family: Georgia, serif; font-size: 20px; font-weight: 900; width: 26px; flex-shrink: 0; }
+  .hn-hot { color: var(--red); }
+  .hn-body { flex: 1; min-width: 0; }
+  .hn-title {
+    font-size: 15px; font-weight: 800; line-height: 1.24; margin-bottom: 2px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .tag-red { background: var(--red); }
-  .tag-blue { background: var(--blue); }
-  .tag-black { background: var(--ink); }
-  .n-meta { font-size: 11.5px; font-weight: 900; color: var(--red); margin-right: 4px; }
+  .hn-meta { font-size: 12px; font-weight: 800; display: flex; gap: 5px; white-space: nowrap; overflow: hidden; }
+  .hn-dom { color: var(--blue); }
+  .hn-pts { color: var(--red); font-weight: 900; }
 </style>
 </head>
 <body>
   <div class="page">
     <header class="masthead">
       <div class="brand">
-        <span class="badge">早报</span>
-        <span class="title">中美科技金融日报</span>
+        <span class="badge badge-blue">午报</span>
+        <span class="title">午间盘面 × HN</span>
       </div>
       <div class="meta-right">
-        <span class="edition-pill">08:00 MORNING</span>
-        <span class="date-str">12/07 周一 07:45 CST</span>
+        <span class="edition-pill">13:00 MIDDAY</span>
+        <span class="date-str">12/07 周一 12:45 CST</span>
       </div>
     </header>
 
-    <section class="markets">
-      <div class="m-box">
-        <table class="m-table">
-          <thead>
-            <tr>
-              <th style="width:28%">US 美股</th>
-              <th class="th-num" style="width:22%">点数</th>
-              <th class="th-num" style="width:23%">日内</th>
-              <th class="th-num" style="width:27%">盘后/前</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="m-name">标普500</td>
-              <td class="m-px">7,297</td>
-              <td class="m-day"><span class="down">-1.47%</span></td>
-              <td class="m-ext"><span class="down"><span class="ext-pfx">AH </span>-0.66%</span></td>
-            </tr>
-
-            <tr>
-              <td class="m-name">纳斯达克</td>
-              <td class="m-px">24,187</td>
-              <td class="m-day"><span class="down">-2.37%</span></td>
-              <td class="m-ext"><span class="down"><span class="ext-pfx">PRE </span>-2.63%</span></td>
-            </tr>
-
-            <tr>
-              <td class="m-name">费城半导</td>
-              <td class="m-px">9,362</td>
-              <td class="m-day"><span class="down">-6.40%</span></td>
-              <td class="m-ext"><span class="down"><span class="ext-pfx">PRE </span>-6.55%</span></td>
-            </tr>
-
-            <tr>
-              <td class="m-name">美消费XLY</td>
-              <td class="m-px">119.95</td>
-              <td class="m-day"><span class="down">-0.68%</span></td>
-              <td class="m-ext"><span class="down"><span class="ext-pfx">PRE </span>-0.72%</span></td>
-            </tr></tbody>
-        </table>
-      </div>
-      <div class="m-box">
-        <table class="m-table">
-          <thead>
-            <tr>
-              <th style="width:28%">CN 中国</th>
-              <th class="th-num" style="width:22%">点数</th>
-              <th class="th-num" style="width:23%">日内</th>
-              <th class="th-num" style="width:27%">盘后/前</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="m-name">沪深300</td>
-              <td class="m-px">4,006</td>
-              <td class="m-day"><span class="down">-1.33%</span></td>
-              <td class="m-ext"><span class="flat">--</span></td>
-            </tr>
-
-            <tr>
-              <td class="m-name">中概KWEB</td>
-              <td class="m-px">21.05</td>
-              <td class="m-day"><span class="down">-1.50%</span></td>
-              <td class="m-ext"><span class="down"><span class="ext-pfx">AH </span>-0.24%</span></td>
-            </tr>
-
-            <tr>
-              <td class="m-name">A半导体</td>
-              <td class="m-px">0.821</td>
-              <td class="m-day"><span class="down">-2.38%</span></td>
-              <td class="m-ext"><span class="flat">--</span></td>
-            </tr>
-
-            <tr>
-              <td class="m-name">A股消费</td>
-              <td class="m-px">0.715</td>
-              <td class="m-day"><span class="up">+1.71%</span></td>
-              <td class="m-ext"><span class="flat">--</span></td>
-            </tr></tbody>
-        </table>
-      </div>
+    <section class="tiles">
+      
+            <div class="tile">
+              <div class="t-top">
+                <span class="t-name">标普500</span>
+                <span class="t-px">7,297</span>
+              </div>
+              <div class="t-mid"><span class="down">-1.47%</span></div>
+              <div class="t-ext"><span class="down"><span class="ext-pfx">PRE </span>-0.33%</span></div>
+            </div>
+            <div class="tile">
+              <div class="t-top">
+                <span class="t-name">纳斯达克</span>
+                <span class="t-px">24,187</span>
+              </div>
+              <div class="t-mid"><span class="down">-2.37%</span></div>
+              <div class="t-ext"><span class="down"><span class="ext-pfx">PRE </span>-0.64%</span></div>
+            </div>
+            <div class="tile">
+              <div class="t-top">
+                <span class="t-name">费城半导</span>
+                <span class="t-px">9,362</span>
+              </div>
+              <div class="t-mid"><span class="down">-6.40%</span></div>
+              <div class="t-ext"><span class="down"><span class="ext-pfx">PRE </span>-1.78%</span></div>
+            </div>
+            <div class="tile">
+              <div class="t-top">
+                <span class="t-name">美消费XLY</span>
+                <span class="t-px">--</span>
+              </div>
+              <div class="t-mid"><span class="flat">--</span></div>
+              <div class="t-ext"><span class="down"><span class="ext-pfx">PRE </span>-0.06%</span></div>
+            </div>
+            <div class="tile">
+              <div class="t-top">
+                <span class="t-name">沪深300</span>
+                <span class="t-px">3,992</span>
+              </div>
+              <div class="t-mid"><span class="down">-0.34%</span></div>
+              <div class="t-ext"><span class="flat">日内收盘/午盘</span></div>
+            </div>
+            <div class="tile">
+              <div class="t-top">
+                <span class="t-name">中概KWEB</span>
+                <span class="t-px">21.05</span>
+              </div>
+              <div class="t-mid"><span class="down">-1.50%</span></div>
+              <div class="t-ext"><span class="flat">日内收盘/午盘</span></div>
+            </div>
+            <div class="tile">
+              <div class="t-top">
+                <span class="t-name">A半导体</span>
+                <span class="t-px">0.815</span>
+              </div>
+              <div class="t-mid"><span class="down">-0.73%</span></div>
+              <div class="t-ext"><span class="flat">日内收盘/午盘</span></div>
+            </div>
+            <div class="tile">
+              <div class="t-top">
+                <span class="t-name">A股消费</span>
+                <span class="t-px">0.728</span>
+              </div>
+              <div class="t-mid"><span class="up">+1.82%</span></div>
+              <div class="t-ext"><span class="flat">日内收盘/午盘</span></div>
+            </div>
     </section>
 
-    <main class="news-grid">
-      <section class="news-col">
-        <div class="sec-head">
-          <span class="sec-title"><span class="sec-dot-red">■</span> US 科技 &amp; 金融要闻</span>
-          <span class="m-sym">HN · CNBC</span>
-        </div>
-        <div class="news-list">
-            <article class="news-item">
-              <span class="n-tag tag-red">HN</span> <span class="n-meta">▲725</span>
-              <span class="n-title">Making open-source models reliable research assistants for mathematicians</span>
-            </article>
+    <div class="hn-sec-head">
+      <span class="hn-sec-title"><span class="hn-badge">Y</span>Hacker News 午休深度精选</span>
+      <span class="t-px">news.ycombinator.com</span>
+    </div>
 
-            <article class="news-item">
-              <span class="n-tag tag-red">HN</span> <span class="n-meta">▲617</span>
-              <span class="n-title">LLM UI smells and how to avoid them</span>
-            </article>
+    <main class="hn-grid">
+      <div class="hn-col">
+        <article class="hn-card">
+          <div class="hn-rank hn-hot">01</div>
+          <div class="hn-body">
+            <div class="hn-title">LLM UI smells and how to avoid them</div>
+            <div class="hn-meta">
+              <span class="hn-dom">gist.github.com</span>
+              <span>·</span>
+              <span class="hn-pts">▲845</span>
+              <span>·</span>
+              <span>292 cmts</span>
+            </div>
+          </div>
+        </article>
 
-            <article class="news-item">
-              <span class="n-tag tag-blue">TECH</span>
-              <span class="n-title">No evidence Huang, Nvidia committed a crime but investigation continues, Attorney General Todd Blanche says</span>
-            </article>
+        <article class="hn-card">
+          <div class="hn-rank hn-hot">02</div>
+          <div class="hn-body">
+            <div class="hn-title">Making open-source models reliable research assistants for mathematicians</div>
+            <div class="hn-meta">
+              <span class="hn-dom">hy.tencent.ai</span>
+              <span>·</span>
+              <span class="hn-pts">▲828</span>
+              <span>·</span>
+              <span>300 cmts</span>
+            </div>
+          </div>
+        </article>
 
-            <article class="news-item">
-              <span class="n-tag tag-black">FIN</span>
-              <span class="n-title">Trump just signed a law to speed up energy projects. What it means for consumers and businesses</span>
-            </article></div>
-      </section>
-      <section class="news-col news-col-right">
-        <div class="sec-head">
-          <span class="sec-title"><span class="sec-dot-blue">■</span> CN 财经 &amp; 科技要闻</span>
-          <span class="m-sym">华尔街见闻</span>
-        </div>
-        <div class="news-list">
-            <article class="news-item">
-              <span class="n-tag tag-blue">华尔街</span>
-              <span class="n-title">华尔街见闻早餐FM-Radio | 2026年12月7日</span>
-            </article>
+        <article class="hn-card">
+          <div class="hn-rank">03</div>
+          <div class="hn-body">
+            <div class="hn-title">The bitter lesson for agent memory</div>
+            <div class="hn-meta">
+              <span class="hn-dom">hatchery.build</span>
+              <span>·</span>
+              <span class="hn-pts">▲585</span>
+              <span>·</span>
+              <span>180 cmts</span>
+            </div>
+          </div>
+        </article></div>
+      <div class="hn-col hn-col-right">
+        <article class="hn-card">
+          <div class="hn-rank">04</div>
+          <div class="hn-body">
+            <div class="hn-title">Local models are good enough now</div>
+            <div class="hn-meta">
+              <span class="hn-dom">potluria.com</span>
+              <span>·</span>
+              <span class="hn-pts">▲546</span>
+              <span>·</span>
+              <span>432 cmts</span>
+            </div>
+          </div>
+        </article>
 
-            <article class="news-item">
-              <span class="n-tag tag-blue">华尔街</span>
-              <span class="n-title">咆哮年代的路口</span>
-            </article>
+        <article class="hn-card">
+          <div class="hn-rank">05</div>
+          <div class="hn-body">
+            <div class="hn-title">Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI</div>
+            <div class="hn-meta">
+              <span class="hn-dom">newrepublic.com</span>
+              <span>·</span>
+              <span class="hn-pts">▲544</span>
+              <span>·</span>
+              <span>323 cmts</span>
+            </div>
+          </div>
+        </article>
 
-            <article class="news-item">
-              <span class="n-tag tag-blue">金融</span>
-              <span class="n-title">下周重磅日程：美联储加不加？加多少？</span>
-            </article>
-
-            <article class="news-item">
-              <span class="n-tag tag-blue">华尔街</span>
-              <span class="n-title">证监会：违规占用资金较峰值减少98%，分红、收购等四项监管工作新纳入公司治理专项行动</span>
-            </article></div>
-      </section>
+        <article class="hn-card">
+          <div class="hn-rank">06</div>
+          <div class="hn-body">
+            <div class="hn-title">Cracking the cryptogram in a Zürich law firm&#x27;s window</div>
+            <div class="hn-meta">
+              <span class="hn-dom">dogatekin.com</span>
+              <span>·</span>
+              <span class="hn-pts">▲461</span>
+              <span>·</span>
+              <span>76 cmts</span>
+            </div>
+          </div>
+        </article></div>
     </main>
 
     <footer class="footer">
-      <span><span class="up">▲绿涨</span> <span class="down">▼红跌</span> · 08:00 早报 / 13:00 午报 / 20:00 画报</span>
-      <span>CNBC · 腾讯财经 · HN · 华尔街见闻</span>
+      <span><span class="up">▲绿涨</span> <span class="down">▼红跌</span> · 午间档 13:00 · 晚 20:00 切换艺术画报</span>
+      <span>reTerminal E1002 · Spectra 6 Crisp</span>
     </footer>
   </div>
 </body>
