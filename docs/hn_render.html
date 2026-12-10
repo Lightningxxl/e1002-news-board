@@ -52,223 +52,118 @@
     font-size: 11.5px; font-weight: 800;
   }
 
-  .tiles {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-    margin-bottom: 8px;
+  .ev-body {
+    display: grid; grid-template-columns: 370px 390px; gap: 14px;
+    flex: 1; min-height: 0; align-items: stretch;
   }
-  .tile {
-    border: 2px solid var(--ink); padding: 4px 6px;
-    display: flex; flex-direction: column; gap: 1px;
+  .cal-panel {
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 2px solid var(--ink); padding: 12px 14px;
   }
-  .t-top { display: flex; justify-content: space-between; align-items: baseline; }
-  .t-name { font-size: 12px; font-weight: 900; }
-  .t-px { font-size: 12px; font-weight: 900; color: var(--blue); font-variant-numeric: tabular-nums; }
-  .t-mid { font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.15; }
-  .t-ext { font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
-
-  .hn-sec-head {
+  .cal-top {
     display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 2px solid var(--ink); padding-bottom: 3px; margin-bottom: 4px;
+    border-bottom: 2px solid var(--ink); padding-bottom: 6px;
   }
-  .hn-sec-title { font-size: 14px; font-weight: 900; }
-  .hn-badge { background: var(--red); color: var(--paper); padding: 0 5px; margin-right: 6px; }
-  .hn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
-  .hn-col { display: flex; flex-direction: column; }
-  .hn-col-right { border-left: 2px solid var(--ink); padding-left: 14px; }
-  .hn-card {
-    flex: 1; display: flex; align-items: center; gap: 9px;
-    padding: 4px 0; border-bottom: 1px solid var(--ink);
+  .cal-month { font-size: 16px; font-weight: 900; letter-spacing: 1px; }
+  .cal-wk-tag {
+    background: var(--yellow); border: 2px solid var(--ink);
+    font-size: 12px; font-weight: 900; padding: 1px 7px;
   }
-  .hn-card:last-child { border-bottom: none; }
-  .hn-rank { font-family: Georgia, serif; font-size: 20px; font-weight: 900; width: 26px; flex-shrink: 0; }
-  .hn-hot { color: var(--red); }
-  .hn-body { flex: 1; min-width: 0; }
-  .hn-title {
-    font-size: 15px; font-weight: 800; line-height: 1.24; margin-bottom: 2px;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  .cal-day-wrap {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 4px 0;
   }
-  .hn-meta { font-size: 12px; font-weight: 800; display: flex; gap: 5px; white-space: nowrap; overflow: hidden; }
-  .hn-dom { color: var(--blue); }
-  .hn-pts { color: var(--red); font-weight: 900; }
+  .cal-day-num {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 92px; font-weight: 900; line-height: 0.95; color: var(--ink);
+  }
+  .cal-day-side { text-align: right; }
+  .cal-wk-cn { font-size: 24px; font-weight: 900; color: var(--red); }
+  .cal-wk-en { font-size: 13px; font-weight: 900; letter-spacing: 0.8px; color: var(--blue); }
+
+  .prog-box {
+    border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+    padding: 8px 0;
+  }
+  .prog-head {
+    display: flex; justify-content: space-between;
+    font-size: 12.5px; font-weight: 900; margin-bottom: 5px;
+  }
+  .prog-bar {
+    width: 100%; height: 14px; border: 2px solid var(--ink); background: var(--paper);
+  }
+  .prog-fill {
+    height: 100%; width: 94%; background: var(--blue);
+  }
+
+  .quote-box { padding-top: 6px; }
+  .quote-txt {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px; font-weight: 900; line-height: 1.3; margin-bottom: 4px;
+  }
+  .quote-auth { font-size: 12px; font-weight: 900; color: var(--red); text-align: right; }
+
+  .art-panel {
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .ticker-bar {
+    border: 2px solid var(--ink); background: var(--paper);
+    margin-top: 8px; padding: 4px 8px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden;
+  }
+  .e-px { color: var(--blue); font-weight: 900; }
+  .e-ext { color: var(--ink); font-size: 10.5px; }
 </style>
 </head>
 <body>
   <div class="page">
     <header class="masthead">
       <div class="brand">
-        <span class="badge badge-blue">午报</span>
-        <span class="title">午间盘面 × HN</span>
+        <span class="badge">晚间画报</span>
+        <span class="title">DAILY PRINT</span>
       </div>
       <div class="meta-right">
-        <span class="edition-pill">13:00 MIDDAY</span>
-        <span class="date-str">12/10 周四 12:45 CST</span>
+        <span class="edition-pill">20:00 EVENING</span>
+        <span class="date-str">2026.12.10</span>
       </div>
     </header>
 
-    <section class="tiles">
-      
-            <div class="tile">
-              <div class="t-top">
-                <span class="t-name">标普500</span>
-                <span class="t-px">7,258</span>
-              </div>
-              <div class="t-mid"><span class="up">+0.01%</span></div>
-              <div class="t-ext"><span class="down"><span class="ext-pfx">PRE </span>-0.51%</span></div>
-            </div>
-            <div class="tile">
-              <div class="t-top">
-                <span class="t-name">纳斯达克</span>
-                <span class="t-px">24,063</span>
-              </div>
-              <div class="t-mid"><span class="up">+0.16%</span></div>
-              <div class="t-ext"><span class="down"><span class="ext-pfx">PRE </span>-0.70%</span></div>
-            </div>
-            <div class="tile">
-              <div class="t-top">
-                <span class="t-name">费城半导</span>
-                <span class="t-px">9,228</span>
-              </div>
-              <div class="t-mid"><span class="up">+3.29%</span></div>
-              <div class="t-ext"><span class="down"><span class="ext-pfx">PRE </span>-0.52%</span></div>
-            </div>
-            <div class="tile">
-              <div class="t-top">
-                <span class="t-name">美消费XLY</span>
-                <span class="t-px">116.71</span>
-              </div>
-              <div class="t-mid"><span class="down">-0.41%</span></div>
-              <div class="t-ext"><span class="up"><span class="ext-pfx">AH </span>+0.40%</span></div>
-            </div>
-            <div class="tile">
-              <div class="t-top">
-                <span class="t-name">沪深300</span>
-                <span class="t-px">4,047</span>
-              </div>
-              <div class="t-mid"><span class="up">+1.29%</span></div>
-              <div class="t-ext"><span class="flat">日内收盘/午盘</span></div>
-            </div>
-            <div class="tile">
-              <div class="t-top">
-                <span class="t-name">中概KWEB</span>
-                <span class="t-px">21.82</span>
-              </div>
-              <div class="t-mid"><span class="down">-0.09%</span></div>
-              <div class="t-ext"><span class="up"><span class="ext-pfx">PRE </span>+0.82%</span></div>
-            </div>
-            <div class="tile">
-              <div class="t-top">
-                <span class="t-name">A半导体</span>
-                <span class="t-px">0.867</span>
-              </div>
-              <div class="t-mid"><span class="up">+4.84%</span></div>
-              <div class="t-ext"><span class="flat">日内收盘/午盘</span></div>
-            </div>
-            <div class="tile">
-              <div class="t-top">
-                <span class="t-name">A股消费</span>
-                <span class="t-px">0.745</span>
-              </div>
-              <div class="t-mid"><span class="up">+1.50%</span></div>
-              <div class="t-ext"><span class="flat">日内收盘/午盘</span></div>
-            </div>
-    </section>
-
-    <div class="hn-sec-head">
-      <span class="hn-sec-title"><span class="hn-badge">Y</span>Hacker News 午休深度精选</span>
-      <span class="t-px">news.ycombinator.com</span>
-    </div>
-
-    <main class="hn-grid">
-      <div class="hn-col">
-        <article class="hn-card">
-          <div class="hn-rank hn-hot">01</div>
-          <div class="hn-body">
-            <div class="hn-title">The internet needs new locks. Don&#x27;t let NSA pick them</div>
-            <div class="hn-meta">
-              <span class="hn-dom">soghoian.net</span>
-              <span>·</span>
-              <span class="hn-pts">▲868</span>
-              <span>·</span>
-              <span>338 cmts</span>
-            </div>
+    <main class="ev-body">
+      <section class="cal-panel">
+        <div class="cal-top">
+          <span class="cal-month">DEC 2026</span>
+          <span class="cal-wk-tag">DAY 344 / 365</span>
+        </div>
+        <div class="cal-day-wrap">
+          <div class="cal-day-num">10</div>
+          <div class="cal-day-side">
+            <div class="cal-wk-cn">星期四</div>
+            <div class="cal-wk-en">THURSDAY</div>
           </div>
-        </article>
+        </div>
+        <div class="prog-box">
+          <div class="prog-head">
+            <span>2026 YEAR PROGRESS</span>
+            <span>94% · 余 21 天</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill"></div></div>
+        </div>
+        <div class="quote-box">
+          <div class="quote-txt">“Good design is as little design as possible.”</div>
+          <div class="quote-auth">— Dieter Rams</div>
+        </div>
+      </section>
 
-        <article class="hn-card">
-          <div class="hn-rank hn-hot">02</div>
-          <div class="hn-body">
-            <div class="hn-title">Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say</div>
-            <div class="hn-meta">
-              <span class="hn-dom">twitter.com</span>
-              <span>·</span>
-              <span class="hn-pts">▲769</span>
-              <span>·</span>
-              <span>438 cmts</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="hn-card">
-          <div class="hn-rank">03</div>
-          <div class="hn-body">
-            <div class="hn-title">Theta – A foundation model trained on neural network weights directly</div>
-            <div class="hn-meta">
-              <span class="hn-dom">weightspacelabs.ai</span>
-              <span>·</span>
-              <span class="hn-pts">▲512</span>
-              <span>·</span>
-              <span>168 cmts</span>
-            </div>
-          </div>
-        </article></div>
-      <div class="hn-col hn-col-right">
-        <article class="hn-card">
-          <div class="hn-rank">04</div>
-          <div class="hn-body">
-            <div class="hn-title">After Oakland installed classroom air purifiers, kids missed less school</div>
-            <div class="hn-meta">
-              <span class="hn-dom">oaklandside.org</span>
-              <span>·</span>
-              <span class="hn-pts">▲477</span>
-              <span>·</span>
-              <span>241 cmts</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="hn-card">
-          <div class="hn-rank">05</div>
-          <div class="hn-body">
-            <div class="hn-title">LibreOffice downloads and donations surge as Europe grows wary of US tech</div>
-            <div class="hn-meta">
-              <span class="hn-dom">theregister.com</span>
-              <span>·</span>
-              <span class="hn-pts">▲461</span>
-              <span>·</span>
-              <span>169 cmts</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="hn-card">
-          <div class="hn-rank">06</div>
-          <div class="hn-body">
-            <div class="hn-title">HashiCorp has identified unauthorized access to HCP Terraform</div>
-            <div class="hn-meta">
-              <span class="hn-dom">discuss.hashicorp.com</span>
-              <span>·</span>
-              <span class="hn-pts">▲439</span>
-              <span>·</span>
-              <span>148 cmts</span>
-            </div>
-          </div>
-        </article></div>
+      <section class="art-panel">
+        <svg xmlns="http://www.w3.org/2000/svg" width="390" height="354" viewBox="0 0 390 354"><rect x="0" y="0" width="130" height="118" fill="#FFFF00" stroke="#000000" stroke-width="3"/><circle cx="65" cy="59" r="47" fill="#0000FF" stroke="#000000" stroke-width="3"/><rect x="130" y="0" width="130" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><rect x="144" y="16" width="102" height="16" fill="#FF0000" stroke="#000000" stroke-width="2"/><rect x="144" y="46" width="102" height="16" fill="#000000" stroke="#000000" stroke-width="2"/><rect x="144" y="76" width="102" height="16" fill="#FF0000" stroke="#000000" stroke-width="2"/><rect x="260" y="0" width="130" height="118" fill="#000000" stroke="#000000" stroke-width="3"/><circle cx="325" cy="59" r="47" fill="#FF0000" stroke="#000000" stroke-width="3"/><rect x="0" y="118" width="130" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><path d="M 130 118 L 130 226 A 108 108 0 0 1 22 118 Z" fill="#000000" stroke="#000000" stroke-width="3"/><rect x="130" y="118" width="130" height="118" fill="#0000FF" stroke="#000000" stroke-width="3"/><rect x="144" y="134" width="102" height="16" fill="#000000" stroke="#000000" stroke-width="2"/><rect x="144" y="164" width="102" height="16" fill="#FFFF00" stroke="#000000" stroke-width="2"/><rect x="144" y="194" width="102" height="16" fill="#000000" stroke="#000000" stroke-width="2"/><rect x="260" y="118" width="130" height="118" fill="#FF0000" stroke="#000000" stroke-width="3"/><circle cx="325" cy="177" r="42" fill="#0000FF" stroke="#000000" stroke-width="3"/><circle cx="325" cy="177" r="20" fill="#00FF00" stroke="#000000" stroke-width="3"/><rect x="0" y="236" width="130" height="118" fill="#000000" stroke="#000000" stroke-width="3"/><rect x="14" y="252" width="102" height="16" fill="#0000FF" stroke="#000000" stroke-width="2"/><rect x="14" y="282" width="102" height="16" fill="#00FF00" stroke="#000000" stroke-width="2"/><rect x="14" y="312" width="102" height="16" fill="#0000FF" stroke="#000000" stroke-width="2"/><rect x="130" y="236" width="130" height="118" fill="#FF0000" stroke="#000000" stroke-width="3"/><path d="M 260 236 L 260 344 A 108 108 0 0 1 152 236 Z" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><rect x="260" y="236" width="130" height="118" fill="#FFFF00" stroke="#000000" stroke-width="3"/><circle cx="325" cy="295" r="47" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><rect x="1.5" y="1.5" width="387" height="351" fill="none" stroke="#000000" stroke-width="3"/></svg>
+      </section>
     </main>
 
-    <footer class="footer">
-      <span><span class="up">▲绿涨</span> <span class="down">▼红跌</span> · 午间档 13:00 · 晚 20:00 切换艺术画报</span>
-      <span>reTerminal E1002 · Spectra 6 Crisp</span>
-    </footer>
+    <div class="ticker-bar">
+      <span class="e-tick"><b>标普500</b> <span class="e-px">7,258</span> <span class="up">+0.01%</span> <span class="e-ext">PRE-0.9%</span></span><span class="e-tick"><b>纳斯达克</b> <span class="e-px">24,063</span> <span class="up">+0.16%</span> <span class="e-ext">PRE-1.1%</span></span><span class="e-tick"><b>费城半导</b> <span class="e-px">9,228</span> <span class="up">+3.29%</span> <span class="e-ext">PRE-1.4%</span></span><span class="e-tick"><b>沪深300</b> <span class="e-px">4,017</span> <span class="up">+0.53%</span></span>
+    </div>
   </div>
 </body>
 </html>
